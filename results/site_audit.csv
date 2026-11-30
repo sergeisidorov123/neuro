@@ -1,0 +1,5 @@
+site,n,positive,age,sex,trestbps,chol,thalach,exang,oldpeak
+cleveland,303,139,0,0,0,0,0,0,0
+hungarian,294,106,0,0,1,23,1,1,0
+switzerland,123,115,0,0,2,123,1,1,6
+va,200,149,0,0,57,56,53,53,56
