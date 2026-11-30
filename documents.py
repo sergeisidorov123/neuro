@@ -73,6 +73,8 @@ for i,(heading,paras) in enumerate(sections):
         add(d,a[142],para)
     if heading == site_sections.sections[1][0]:
         site_sections.exhibit(d,heading)
+    if heading == site_sections.sections[2][0]:
+        site_sections.exhibit(d,heading)
     if i==3:
         chart(d)
 add(d,a[179],"Библиографический список")
@@ -90,13 +92,26 @@ for i in range(19):
         add(d,a[i],t)
     else:
         d._element.body.insert(-1,deepcopy(a[i]._p))
-for i,head in enumerate([h for h,_ in sections]+["Список источников"],1):
+figures = {
+    "Состав выборок и полнота измерений": [
+        ("cohorts.png", "Рисунок 3. Доля положительных меток внутри каждого центра. В скобках указаны число положительных записей и общий размер выборки."),
+        ("missing.png", "Рисунок 4. Пропуски пяти клинических показателей до заполнения медианой. Ноль означает, что показатель есть у всех пациентов центра.")],
+    "Распределение ЧСС и ошибки классификации": [
+        ("pulse_distribution.png", "Рисунок 5. ЧСС среди пациентов с измерением. Красная черта обозначает медиану, прямоугольник охватывает средние 50 % значений, линия — интервал от 10-го до 90-го процентиля."),
+        ("classification.png", "Рисунок 6. Результаты персептрона с семью входами на внешних выборках. Пропуск болезни означает отрицательный прогноз при положительной метке, ложная тревога — положительный прогноз при отрицательной метке.")]}
+report_sections = sections + [(name, []) for name in figures] + [("Список источников",refs)]
+for i,(head,_) in enumerate(report_sections,1):
     add(d,a[19],f"{i} {head}\t{i+2}")
-for i,(heading,paras) in enumerate(sections+[("Список источников",refs)],1):
+for i,(heading,paras) in enumerate(report_sections,1):
     h=d.add_heading(f"{i} {heading}",1)
     h.paragraph_format.page_break_before=True
     for j,t in enumerate(paras,1):
-        d.add_paragraph(f"{j}. {t}" if i==len(sections)+1 else t)
+        d.add_paragraph(f"{j}. {t}" if heading=="Список источников" else t)
+    for image, caption in figures.get(heading, []):
+        p=d.add_paragraph()
+        p.alignment=1
+        p.add_run().add_picture(str(root/"results"/image),width=Cm(16))
+        d.add_paragraph(caption)
     site_sections.exhibit(d,heading)
     if i==4:
         chart(d)

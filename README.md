@@ -10,6 +10,7 @@
 python -m pip install -r requirements.txt
 python multicenter.py --download
 python compare_sites.py
+python clinical_figures.py
 python experiment.py
 python plot.py
 ```
