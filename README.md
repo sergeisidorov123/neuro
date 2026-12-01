@@ -34,3 +34,7 @@ python documents.py
 Авторы Heart Disease — Andras Janosi, William Steinbrunn, Matthias Pfisterer и Robert Detrano. [Описание, словарь признаков и лицензия](https://archive.ics.uci.edu/dataset/45/heart+disease). [Исходный файл](https://archive.ics.uci.edu/ml/machine-learning-databases/heart-disease/processed.cleveland.data). DOI 10.24432/C52P4X. Лицензия [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Парсер добавляет имена столбцов, разбирает числа и заменяет символ пропуска пустым полем. Для бинарной задачи эксперимент преобразует метку num в индикатор num > 0.
 
 
+
+## Проверка в Нейросимуляторе ЛР 8
+
+В simulator лежат входные таблицы, выгрузки validation_results.xlsx и test_results.xlsx и скриншоты. Команда python simulator/score_exports.py проверяет совпадение входов и пересчитывает метрики при порогах 0,0787 и 0,5. После пересборки основных документов дополнение восстанавливается командой python simulator/update_report.py. Затем обновите всё автоматическое оглавление в Word.
